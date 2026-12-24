@@ -12,4 +12,3 @@ function find(name: string, types: string[]): string | null {
 
 export const photo = (name: string) => find(name, ["avif", "webp", "jpg", "jpeg", "png"]);
 export const video = (name: string) => find(name, ["mp4", "webm"]);
-export const logo = (name: string) => find(name, ["svg", "png", "webp", "jpg", "jpeg"]);

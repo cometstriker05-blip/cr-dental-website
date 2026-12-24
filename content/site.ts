@@ -57,7 +57,12 @@ export const doctors: (Doctor | null)[] = [
     role: "Prosthodontist and implantologist", // [booking]
     photo: "dr-vijai",
   },
-  null, // TO CONFIRM: patients mention a Dr. Keerthana; directories list Dr. C. Gokula Krishnan
+  {
+    name: "Dr. Keerthana",
+    quals: "BDS", // from the user, 24 Dec 2026
+    role: "Dental surgeon", // from the user, 24 Dec 2026
+    photo: "dr-keerthana",
+  },
 ];
 
 export const experience = { years: "18+ Years", line: "of Caring for Smiles" }; // since 2008: raise it by one each year
@@ -75,9 +80,6 @@ export const services: Service[] = [
   { id: "whitening", name: "Teeth whitening", line: "Lifts stains, once we’ve checked your teeth are ready for it." },
   { id: "emergency", name: "Emergency care", line: "Sudden pain, swelling or a broken tooth. Call before you come." },
 ];
-
-/** Names of the clinic's memberships or certificates; the logo file is `member-1`, `member-2`… */
-export const memberships: string[] = [];
 
 /** While we're filling the site in, empty slots say what belongs there. Off = they disappear. */
 export const showEmptySlots = process.env.NEXT_PUBLIC_EMPTY_SLOTS !== "off";

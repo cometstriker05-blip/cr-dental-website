@@ -14,7 +14,7 @@ export function Appointment() {
         </div>
         <Slot
           name="treatment-room" what="A dentist with a patient, or the treatment room" size="1400 × 1600"
-          alt="A treatment room at CR Dental Care" sizes="(max-width: 960px) 100vw, 50vw" className="appointment-picture"
+          alt="A white dental chair in a bright treatment room" sizes="(max-width: 960px) 100vw, 50vw" className="appointment-picture"
         />
       </div>
     </section>

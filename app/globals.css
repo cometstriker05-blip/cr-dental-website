@@ -894,6 +894,7 @@ main:focus {
 
 .testimonials {
   padding-block: var(--space);
+  background: url("/world.svg") center / cover no-repeat;
 }
 
 /* The first row is the cards, the second their dots: the red panel is always as tall as the cards. */
@@ -1480,33 +1481,146 @@ main:focus {
   font-size: 1.375rem;
 }
 
-/* ---------- Memberships ---------- */
+/* ---------- Common questions ---------- */
 
-.members ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px clamp(16px, 3vw, 40px);
-  padding-block: 40px;
+.faq {
+  padding-block: var(--space);
+  background: var(--panel);
 }
 
-.members li {
+.faq-row {
   display: grid;
-  flex: 1 1 150px;
-  place-items: center;
-  max-width: 220px;
-  min-height: 84px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 24px;
 }
 
-.members img {
-  width: auto;
-  max-height: 72px;
-  object-fit: contain;
+/* The reception wall, with the clinic's lit sign on it */
+.faq-ask {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 500px;
+  padding: clamp(24px, 2.6vw, 32px);
+  border-radius: var(--r);
+  background: var(--wall);
+  color: #fff;
 }
 
-.member-empty {
+.faq-sign {
+  position: absolute;
+  z-index: -1;
+  top: -46px;
+  right: -46px;
+  width: min(280px, 82%);
+  border-radius: 50%;
+  box-shadow: 0 0 16px 3px rgb(255 240 236 / 0.8), 0 0 60px 12px rgb(255 110 100 / 0.4);
+}
+
+.faq-sign .sign {
+  position: static;
+  width: 100%;
+  translate: none;
+}
+
+.faq-sign .sign::before {
+  content: none; /* that glow is for a pale wall */
+}
+
+.faq-ask p {
+  margin-top: 12px;
+  font-size: 1.125rem;
+}
+
+.faq-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.faq-actions .btn {
+  background: #fff;
+  color: var(--ink);
+}
+
+.faq-actions .btn:hover {
+  background: var(--halo);
+}
+
+.faq-actions .btn + .btn {
+  border-color: rgb(255 255 255 / 0.7);
+  background: transparent;
+  color: #fff;
+}
+
+.faq-actions .btn + .btn:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.faq-ask :focus-visible {
+  outline-color: #fff;
+}
+
+.faq-list {
+  padding-inline: clamp(20px, 2.6vw, 32px);
+  background: var(--paper);
+  border-radius: var(--r);
+}
+
+.faq-list details + details {
+  border-top: 1px solid var(--line);
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 20px;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary:hover,
+.faq-list summary .icon {
+  color: var(--red-ink);
+}
+
+.faq-list summary .icon {
+  transition: rotate 0.2s;
+}
+
+.faq-list [open] > summary .icon {
+  rotate: 180deg;
+}
+
+.faq-answer {
+  max-width: 62ch;
+  padding-bottom: 24px;
+}
+
+/* A note to the clinic, hidden with the other empty-slot labels */
+.faq-check {
+  width: fit-content;
+  padding: 6px 12px;
   background: var(--panel);
   border-radius: var(--r);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.faq-answer p + .faq-check {
+  margin-top: 12px;
 }
 
 /* ---------- Footer ---------- */
@@ -1577,16 +1691,21 @@ main:focus {
 }
 
 .footer-end {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* the last column stays empty, for the WhatsApp button */
   align-items: center;
-  gap: 16px 40px; /* kept to the left, clear of the WhatsApp button */
+  gap: 16px;
   padding-block: 24px;
   border-top: 1px solid rgb(255 255 255 / 0.16);
 }
 
 .footer-end .logo {
+  justify-self: start;
   color: #fff;
+}
+
+.footer-end p {
+  font-size: 0.875rem;
 }
 
 /* ---------- WhatsApp corner and the bar on phones ---------- */
@@ -1844,6 +1963,19 @@ main:focus {
     grid-column: 2;
   }
 
+  /* Square on phones, so the lamp and the foot of the chair both show */
+  .appointment-picture {
+    aspect-ratio: 1;
+  }
+
+  .appointment-picture img {
+    object-position: 50% 70%;
+  }
+
+  .testimonials {
+    background-size: 860px auto;
+  }
+
   .testimonials-row {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 20px;
@@ -1931,8 +2063,20 @@ main:focus {
     grid-template-columns: 1fr 1fr;
   }
 
-  .members li {
-    flex-basis: 40%;
+  .faq-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .faq-ask {
+    min-height: 0;
+    padding-top: 172px;
+  }
+
+  .faq-sign {
+    top: -50px;
+    right: -34px;
+    width: 200px;
   }
 
   .footer-row {
@@ -1942,6 +2086,15 @@ main:focus {
 
   .footer-row li a {
     padding-block: 6px;
+  }
+
+  .footer-end {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .footer-end .logo {
+    justify-self: center;
   }
 
   .wa-corner {
