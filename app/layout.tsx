@@ -21,8 +21,12 @@ const body = localFont({
   display: "swap",
 });
 
+/** Until the site is on the clinic's domain, shared links take their picture from the Vercel address. */
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const base = !isLive && vercel ? `https://${vercel}` : site.url;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(base),
   title: site.title,
   description: site.description,
   alternates: { canonical: "/" },
